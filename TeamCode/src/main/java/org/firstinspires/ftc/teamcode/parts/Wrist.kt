@@ -14,7 +14,7 @@ class Wrist(val lServo: AxonServo, val rServo: AxonServo) {
 
         lServo.position = lServoTarget % 1.0
         rServo.position = rServoTarget % 1.0
-        
+
         updatePositions()
     }
 

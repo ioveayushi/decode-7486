@@ -30,6 +30,7 @@ class BFSampleAuto : LinearOpMode() {
                 .build()
         )
 
+        // Drop first block
         runBlocking(r.SlideExtend())
         runBlocking(r.WristDown())
         sleep(1000)
@@ -41,6 +42,7 @@ class BFSampleAuto : LinearOpMode() {
         sleep(1000)
         runBlocking(r.WristStop())
         runBlocking(r.SlideToHome())
+        runBlocking(r.ArmToHome())
 
         runBlocking(
             r.drive.actionBuilder(r.drive.localizer.pose)

@@ -9,8 +9,16 @@ class SwerveModule(val topMotor: DcMotor, val bottomMotor: DcMotor, private val 
     private var targetAngleTicks: Int = getAngleTicks()
     var power: Double = 0.0
 
+    init {
+        topMotor.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        topMotor.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        bottomMotor.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        bottomMotor.mode = DcMotor.RunMode.RUN_USING_ENCODER
+    }
+
     fun getAngle(): Double {
-        return (getAngleTicks() / ppr) * totalRatio
+        return getAngleTicks() * totalRatio * (1 - 15/40)
     }
 
     fun rotate(delta: Double) {
@@ -23,7 +31,7 @@ class SwerveModule(val topMotor: DcMotor, val bottomMotor: DcMotor, private val 
     }
 
     private fun getAngleTicks(): Int {
-        return (topMotor.currentPosition + bottomMotor.currentPosition) / 2
+        return topMotor.currentPosition - bottomMotor.currentPosition
     }
 
     private fun angleToTicks(angle: Double): Int {
@@ -46,7 +54,8 @@ class SwerveModule(val topMotor: DcMotor, val bottomMotor: DcMotor, private val 
 
     fun update() {
         val angleTicksDelta: Int = targetAngleTicks - getAngleTicks()
-        topMotor.power = angleTicksDelta.sign * 0.5 + clampf(power, 0.0, 1.0) * 0.5
-        bottomMotor.power = angleTicksDelta.sign * 0.5 - clampf(power, 0.0, 1.0) * 0.5
+        val rotational_power: Double = 0.5 * angleTicksDelta / angleToTicks(180.0)
+        topMotor.power = angleTicksDelta.sign * rotational_power + clampf(power, 0.0, 1.0) * 0.5
+        bottomMotor.power = angleTicksDelta.sign * rotational_power - clampf(power, 0.0, 1.0) * 0.5
     }
 }

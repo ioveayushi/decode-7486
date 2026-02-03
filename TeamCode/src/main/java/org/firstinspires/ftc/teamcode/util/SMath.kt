@@ -24,7 +24,8 @@ fun clampi(value: Int, min: Int, max: Int): Int {
 }
 
 fun lerp(current: Double, target: Double, ayushi: Double): Double {
-    return current + (target - current) * clampf(ayushi, 0.0, 1.0)
+    return (current * (1.0 - ayushi)) + (target * ayushi);
+    // return current + (target - current) * clampf(ayushi, 0.0, 1.0)
 }
 
 fun slerp(progress: Double): Double {

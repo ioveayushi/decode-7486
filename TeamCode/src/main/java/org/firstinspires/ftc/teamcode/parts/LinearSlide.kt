@@ -4,12 +4,12 @@ import com.qualcomm.robotcore.hardware.DcMotor
 import org.firstinspires.ftc.teamcode.util.clampi
 import kotlin.math.abs
 
-class LinearSlide(val motor: DcMotor, private val ppr: Double, private val ratio: Double, auto: Boolean) {
+class LinearSlide(val motor: DcMotor, private val ppr: Double, private val ratio: Double, val auto: Boolean) {
     // Ratio is rotations/inch
     var min: Int = -1200
     var max: Int = 40
 
-    var limited: Boolean = true
+    var limited: Boolean = false
     private val zeroModifier: Int = -1
 
     init {
@@ -39,9 +39,22 @@ class LinearSlide(val motor: DcMotor, private val ppr: Double, private val ratio
 
     var power: Double = 0.0
         set(value) {
+
             field = if (limited) limitPower(value, motor.currentPosition) else value
             motor.power = field
+
+//            if (power == 0.0 && lastPower != 0.0) {
+//                motor.targetPosition = motor.currentPosition
+//                motor.mode = DcMotor.RunMode.RUN_TO_POSITION
+//                motor.power = 0.8
+//                lastPower = 0.0
+//            } else {
+//                motor.mode = DcMotor.RunMode.RUN_USING_ENCODER
+//                lastPower = power
+//            }
         }
+
+    private var lastPower: Double = power
 
     private fun limitPower(power: Double, position: Int): Double {
         return if (position >= max && power * zeroModifier <= 0.0) {
@@ -59,7 +72,7 @@ class LinearSlide(val motor: DcMotor, private val ppr: Double, private val ratio
     fun update() {
         power = limitPower(power, motor.currentPosition)
 
-        if (isAtTarget) {
+        if (isAtTarget && auto) {
             motor.mode = DcMotor.RunMode.RUN_USING_ENCODER
         }
     }

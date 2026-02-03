@@ -12,7 +12,7 @@ import com.qualcomm.robotcore.hardware.DcMotor
 @TeleOp(name = "Basic")
 class BasicOpMode : LinearOpMode() {
     lateinit var r: Robot
-    private var speedFactor: Double = 0.8
+    private var speedFactor: Double = 0.4
     private var motorPowers: DoubleArray = doubleArrayOf(0.0, 0.0, 0.0, 0.0)
 
     private var gamepad1Shutdown: Boolean = false
@@ -23,10 +23,7 @@ class BasicOpMode : LinearOpMode() {
         waitForStart()
 
         while (opModeIsActive()) {
-            if (!gamepad1Shutdown) {
-                gamepad1Logic()
-            }
-            gamepad2Logic()
+            gamepad1Logic()
 
             // Update gamepad states
             r.gamepadState1.updateGamepadState(gamepad1)
@@ -42,15 +39,6 @@ class BasicOpMode : LinearOpMode() {
     private fun gamepad1Logic() {
         mecanumDrive()
         // Slow mode
-        if (gamepad1.back) {
-            speedFactor = 0.5
-        } else if (gamepad1.start) {
-            speedFactor = 0.8
-        }
-    }
-
-    private fun gamepad2Logic() {
-        // Linear Actuator
         if (gamepad2.a) {
             r.linearActuator.power = -0.4
         } else if (gamepad2.b) {
@@ -58,6 +46,7 @@ class BasicOpMode : LinearOpMode() {
         } else {
             r.linearActuator.power = 0.0
         }
+        // Linear Actuator
 
         r.dashboardTelemetry.addData("LAct", r.linearActuator.motor.currentPosition)
 

@@ -9,9 +9,9 @@ import org.firstinspires.ftc.teamcode.parts.SwerveModule
 @TeleOp(name="SwerveModuleTest")
 class SwerveModuleTest: LinearOpMode() {
     override fun runOpMode() {
-        val topMotor: DcMotor = hardwareMap.get(DcMotor::class.java, "one")
-        val bottomMotor: DcMotor = hardwareMap.get(DcMotor::class.java, "two")
-        val module = SwerveModule(topMotor, bottomMotor, 537.7, 40.0/120.0)
+        val topMotor: DcMotor = hardwareMap.get(DcMotor::class.java, "lf")
+        val bottomMotor: DcMotor = hardwareMap.get(DcMotor::class.java, "rf")
+        val module = SwerveModule(topMotor, bottomMotor, 145.1, 40.0/90.0)
 
         val dashboard: FtcDashboard? = FtcDashboard.getInstance()
         val dashboardTelemetry = dashboard!!.telemetry
@@ -20,12 +20,10 @@ class SwerveModuleTest: LinearOpMode() {
 
         while (isStarted && !isStopRequested) {
             module.topMotor.power = gamepad1.left_stick_y.toDouble()
-            module.bottomMotor.power = gamepad1.right_stick_y.toDouble()
+            module.bottomMotor.power = -gamepad1.left_stick_y.toDouble()
 
             dashboardTelemetry.addData("Angle", module.getAngle())
-            //dashboardTelemetry.addData("Twist", wrist.getTwist())
-            //dashboardTelemetry.addData("L", wrist.lServoTarget)
-            //dashboardTelemetry.addData("R", wrist.rServoTarget)
+            dashboardTelemetry.addData("Top", module.topMotor.currentPosition)
             dashboardTelemetry.update()
         }
     }

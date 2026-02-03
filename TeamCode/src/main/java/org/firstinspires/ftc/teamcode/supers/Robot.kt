@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.supers
 
 import com.acmerobotics.dashboard.FtcDashboard
+import com.acmerobotics.dashboard.config.Config
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket
 import com.acmerobotics.roadrunner.Action
 import com.acmerobotics.roadrunner.Pose2d
@@ -31,6 +32,7 @@ import org.firstinspires.ftc.teamcode.util.GamepadState
 
 
 // Kotlin is a stupid language made by stupid people, used by stupid people and i hate it and it's not as compatible with java as the feds want you to think.
+@Config
 class Robot(opMode: OpMode, auto: Boolean = false, val startPose: Pose2d = Pose2d(0.0, 0.0, 0.0)) {
     // Declare all the hardware
     var lf: DcMotor
@@ -78,6 +80,11 @@ class Robot(opMode: OpMode, auto: Boolean = false, val startPose: Pose2d = Pose2
     var dashboard: FtcDashboard = FtcDashboard.getInstance()
     var dashboardTelemetry: Telemetry = dashboard.telemetry
 
+    companion object {
+        var armPickupPosition: Int = -1700
+        var slidePickupPosition: Int = -700
+    }
+
     // Set opMode and hardwareMap
     init {
         val hardwareMap: HardwareMap = opMode.hardwareMap
@@ -116,14 +123,14 @@ class Robot(opMode: OpMode, auto: Boolean = false, val startPose: Pose2d = Pose2
         ) //0.2105263 rot/inch
 
         rotationalArm = RotationalArm(
-            hardwareMap.get(DcMotor::class.java, "arm1"),
+            hardwareMap.get(DcMotor::class.java, "arm"),
             hardwareMap.get(DcMotor::class.java, "arm2"),
             -4000,
             0,
             auto
         )
-        rotationalArm.motor1.direction = DcMotorSimple.Direction.REVERSE
-        rotationalArm.motor2.direction = DcMotorSimple.Direction.REVERSE
+     //   rotationalArm.motor1.direction = DcMotorSimple.Direction.REVERSE
+      //  rotationalArm.motor2.direction = DcMotorSimple.Direction.REVERSE
 
         lift = Lift(
             hardwareMap.get(DcMotor::class.java, "liftm"),
@@ -185,24 +192,19 @@ class Robot(opMode: OpMode, auto: Boolean = false, val startPose: Pose2d = Pose2
         }
     }
 
-    inner class SlideToHome: Action {
+    inner class ArmToPickup : Action {
         override fun run(p: TelemetryPacket): Boolean {
-            linearActuator.targetPosition = 0
+            rotationalArm.targetPosition = armPickupPosition
             return false
-            // return !linearActuator.isAtTarget
-        }
-    }
-
-    inner class ArmAndWristToPickup : Action {
-        override fun run(p: TelemetryPacket): Boolean {
-            TODO("Not yet implemented")
+            // return !rotationalArm.isAtTarget
         }
     }
 
     inner class ArmToSecondBar : Action {
         override fun run(p: TelemetryPacket): Boolean {
-            rotationalArm.targetPosition = -1700
-            return !rotationalArm.isAtTarget
+            rotationalArm.targetPosition = -1756
+            return false
+            // return !rotationalArm.isAtTarget
         }
     }
 
@@ -217,13 +219,29 @@ class Robot(opMode: OpMode, auto: Boolean = false, val startPose: Pose2d = Pose2
         }
     }
 
+    inner class SlideToHome: Action {
+        override fun run(p: TelemetryPacket): Boolean {
+            linearActuator.targetPosition = 0
+            return false
+            // return !linearActuator.isAtTarget
+        }
+    }
+
     inner class SlideExtend: Action {
         override fun run(p: TelemetryPacket): Boolean {
-            linearActuator.targetPosition = -1200
+            linearActuator.targetPosition = -1100
             dashboardTelemetry.addData("Position", linearActuator.currentPosition)
             dashboardTelemetry.addData("Target-Position", linearActuator.targetPosition)
             dashboardTelemetry.update()
             return !linearActuator.isAtTarget
+        }
+    }
+
+    inner class SlideToPickup: Action {
+        override fun run(p: TelemetryPacket): Boolean {
+            linearActuator.targetPosition = slidePickupPosition
+            return false
+            // return !linearActuator.isAtTarget
         }
     }
 

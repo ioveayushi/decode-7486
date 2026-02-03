@@ -16,15 +16,24 @@ class WristTest: LinearOpMode() {
         while (opModeIsActive()) {
             // r.wrist.turn(gamepad1.left_stick_y.toDouble() / 4)
             // r.wrist.twist(gamepad1.left_stick_x.toDouble() / 4)
-            r.wrist.lServo.power = gamepad1.left_stick_x.toDouble()
-            r.wrist.rServo.power = gamepad1.right_stick_x.toDouble()
+//            r.wrist.lServo.power = gamepad1.left_stick_x.toDouble()
+//            r.wrist.rServo.power = gamepad1.right_stick_x.toDouble()
 
             if (gamepad1.a) {
-                r.wrist.lServo.power = -0.5
-                r.wrist.rServo.power = 0.5
+                r.wrist.lServo.power = -1.0
+                r.wrist.rServo.power = 1.0
             } else if (gamepad1.b) {
-                r.wrist.lServo.power = 0.5
-                r.wrist.rServo.power = -0.5
+                r.wrist.lServo.power = 1.0
+                r.wrist.rServo.power = -1.0
+            } else if (gamepad1.x) {
+                r.wrist.lServo.power = 1.0
+                r.wrist.rServo.power = 1.0
+            } else if (gamepad1.y) {
+                r.wrist.lServo.power = -1.0
+                r.wrist.rServo.power = -1.0
+            } else {
+                r.wrist.lServo.power = 0.0
+                r.wrist.rServo.power = 0.0
             }
 
             telemetry.addData("LWrist", r.wrist.lServo.power)
