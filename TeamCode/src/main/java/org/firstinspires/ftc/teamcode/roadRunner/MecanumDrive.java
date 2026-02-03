@@ -45,6 +45,7 @@ import org.firstinspires.ftc.teamcode.roadRunner.messages.DriveCommandMessage;
 import org.firstinspires.ftc.teamcode.roadRunner.messages.MecanumCommandMessage;
 import org.firstinspires.ftc.teamcode.roadRunner.messages.MecanumLocalizerInputsMessage;
 import org.firstinspires.ftc.teamcode.roadRunner.messages.PoseMessage;
+import org.firstinspires.ftc.teamcode.roadRunner.PinpointLocalizer;
 
 import java.lang.Math;
 import java.util.Arrays;
@@ -63,7 +64,7 @@ public final class MecanumDrive {
                 RevHubOrientationOnRobot.UsbFacingDirection.RIGHT;
 
         // drive model parameters
-        public double inPerTick = 0.00198; // 0.00201841806
+        public double inPerTick = 0.0005753; // 0.00201841806
         public double lateralInPerTick = inPerTick;
         public double trackWidthTicks = 7034.605915685113;//12.5 / 0.00198;
 
@@ -246,7 +247,7 @@ public final class MecanumDrive {
 
         voltageSensor = hardwareMap.voltageSensor.iterator().next();
 
-        localizer = new ThreeDeadWheelLocalizer(hardwareMap, PARAMS.inPerTick, pose);
+        localizer = new PinpointLocalizer(hardwareMap, PARAMS.inPerTick, pose);
 
         FlightRecorder.write("MECANUM_PARAMS", PARAMS);
     }

@@ -1,16 +1,27 @@
 package org.firstinspires.ftc.teamcode.parts
 
+import com.arcrobotics.ftclib.kotlin.extensions.util.clamp
 import com.qualcomm.robotcore.hardware.DcMotor
 import org.firstinspires.ftc.teamcode.util.clampf
 import kotlin.math.floor
 import kotlin.math.sign
 
 class SwerveModule(val topMotor: DcMotor, val bottomMotor: DcMotor, private val ppr: Double, private val totalRatio: Double) {
-    private var targetAngleTicks: Int = getAngleTicks()
+    var targetAngleTicks: Int = getAngleTicks()
     var power: Double = 0.0
 
+    init {
+        topMotor.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        topMotor.mode = DcMotor.RunMode.RUN_USING_ENCODER
+
+        bottomMotor.mode = DcMotor.RunMode.STOP_AND_RESET_ENCODER
+        bottomMotor.mode = DcMotor.RunMode.RUN_USING_ENCODER
+    }
+
     fun getAngle(): Double {
-        return (getAngleTicks() / ppr) * totalRatio
+        val ticks = getAngleTicks()
+        val degreesPerTick = 360.0 / (ppr * totalRatio)
+        return ticks * degreesPerTick
     }
 
     fun rotate(delta: Double) {
@@ -18,16 +29,16 @@ class SwerveModule(val topMotor: DcMotor, val bottomMotor: DcMotor, private val 
     }
 
     fun setAngle(angle: Double) {
-        val angleDifference: Double = angleDifference(angle, getAngle())
-        targetAngleTicks = angleToTicks(angleDifference + getAngle())
+        targetAngleTicks = angleToTicks(angle)
     }
 
     private fun getAngleTicks(): Int {
-        return (topMotor.currentPosition + bottomMotor.currentPosition) / 2
+        return topMotor.currentPosition - bottomMotor.currentPosition
     }
 
     private fun angleToTicks(angle: Double): Int {
-        return ((angle / ppr) * totalRatio).toInt()
+        val ticksPerDegree = (ppr * totalRatio) / 360.0
+        return (angle * ticksPerDegree).toInt()
     }
 
     private fun getRotationCount(): Int {
@@ -45,8 +56,19 @@ class SwerveModule(val topMotor: DcMotor, val bottomMotor: DcMotor, private val 
     }
 
     fun update() {
-        val angleTicksDelta: Int = targetAngleTicks - getAngleTicks()
-        topMotor.power = angleTicksDelta.sign * 0.5 + clampf(power, 0.0, 1.0) * 0.5
-        bottomMotor.power = angleTicksDelta.sign * 0.5 - clampf(power, 0.0, 1.0) * 0.5
+        val errorTicks = targetAngleTicks - getAngleTicks()
+
+        val kP = 0.005
+        var motorPower = errorTicks * kP
+
+        val minPower = 0.05
+        if (motorPower > 0) {
+            motorPower = motorPower.clamp(minPower, 1.0)
+        } else {
+            motorPower = motorPower.clamp(-1.0, -minPower)
+        }
+
+        topMotor.power = motorPower
+        bottomMotor.power = -motorPower
     }
 }

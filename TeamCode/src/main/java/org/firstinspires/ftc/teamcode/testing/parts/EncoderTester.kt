@@ -21,8 +21,8 @@ class EncoderTester : LinearOpMode() {
         armMotor1.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
         armMotor2.mode = DcMotor.RunMode.RUN_WITHOUT_ENCODER
 
-        waitForStart()
 
+        waitForStart()
         while (opModeIsActive()) {
             val armPower = -gamepad1.left_stick_y.toDouble()
             armMotor1.power = armPower

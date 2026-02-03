@@ -1,39 +1,34 @@
-package org.firstinspires.ftc.teamcode.testing.auto
-
-import com.acmerobotics.roadrunner.SequentialAction
-import com.acmerobotics.roadrunner.SleepAction
-import com.acmerobotics.roadrunner.ftc.runBlocking
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
-import org.firstinspires.ftc.teamcode.supers.Robot
-
-@Autonomous(name = "Action Test")
-class ActionTest: LinearOpMode() {
-    lateinit var r: Robot
-
-    override fun runOpMode() {
-        r = Robot(this, auto = true)
-
-        waitForStart()
-
-//        runBlocking(
-//            r.ArmToHighBasket()
-//        )
-
-        runBlocking(r.SlideExtend())
-        runBlocking(r.WristDown())
-        sleep(1000)
-        runBlocking(r.WristStop())
-        runBlocking(r.SweeperOut())
-        sleep(500)
-        runBlocking(r.SweeperOff())
-        runBlocking(r.WristUp())
-        sleep(1000)
-        runBlocking(r.WristStop())
-        runBlocking(r.SlideToHome())
-
-        telemetry.addData("Arm-b", r.rotationalArm.motor1.isBusy)
-        telemetry.addData("Arm", r.rotationalArm.motor1.targetPosition)
-        telemetry.update()
-    }
-}
+//package org.firstinspires.ftc.teamcode.autos
+//
+//import com.acmerobotics.roadrunner.Pose2d
+//import com.acmerobotics.roadrunner.Action
+//import com.qualcomm.robotcore.eventloop.opmode.Autonomous
+//import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
+//import org.firstinspires.ftc.teamcode.roadRunner.MecanumDrive
+//
+//@Autonomous(name = "AutoTest", group = "Auto")
+//class ActionTest : LinearOpMode() {
+//
+//    private fun runBlocking(action: Action) {
+//        var running = true
+//        while (opModeIsActive() && running && !Thread.currentThread().isInterrupted) {
+//            running = action.run(com.acmerobotics.dashboard.telemetry.TelemetryPacket())
+//        }
+//    }
+//
+//    override fun runOpMode() {
+//        val startPose = Pose2d(0.0, 0.0, 0.0)
+//        val drive = MecanumDrive(hardwareMap, startPose)
+//
+//        waitForStart()
+//        if (isStopRequested) return
+//
+//        val action = drive.actionBuilder(startPose)
+//            .lineToX(24.0)
+//            .turn(Math.toRadians(90.0))
+//            .lineToY(30.0)
+//            .build()
+//
+//        runBlocking(action)
+//    }
+//}

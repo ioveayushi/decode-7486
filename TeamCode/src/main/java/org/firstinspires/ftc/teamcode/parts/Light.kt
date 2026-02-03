@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.parts
 
+import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode
 import com.qualcomm.robotcore.hardware.Servo
 import org.firstinspires.ftc.teamcode.util.clampf
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp
 
 class Light(val servo: Servo) {
     var on: Boolean = false
@@ -33,4 +35,5 @@ class Light(val servo: Servo) {
             on = !on
         }
     }
+
 }

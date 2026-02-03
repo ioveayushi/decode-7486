@@ -65,25 +65,25 @@ import com. qualcomm. robotcore. eventloop. opmode. LinearOpMode
 import com.qualcomm.robotcore.hardware.CRServo
 import org. firstinspires. ftc. teamcode. supers. Robot
 
-@TeleOp(name = "Lift Test")
-class LiftTest: LinearOpMode() {
-    lateinit var r: Robot
-
-    override fun runOpMode() {
-        r = Robot(this)
-
-        waitForStart()
-        lateinit var crServo: CRServo
-            crServo = hardwareMap.get(CRServo::class.java, "crServo")
-
-                while (opModeIsActive()) {
-            if (gamepad2.x) {
-                r.lift.servo.power = 1.0
-            } else if (gamepad2.y) {
-                r.lift.servo.power = -1.0
-            } else {
-                r.lift.servo.power = 0.0
-            }
-        }
-    }
-}
+//@TeleOp(name = "Lift Test")
+//class LiftTest: LinearOpMode() {
+//    lateinit var r: Robot
+//
+//    override fun runOpMode() {
+//        r = Robot(this)
+//
+//        waitForStart()
+//        lateinit var crServo: CRServo
+//            crServo = hardwareMap.get(CRServo::class.java, "crServo")
+//
+//                while (opModeIsActive()) {
+//            if (gamepad2.x) {
+//                r.lift.servo.power = 1.0
+//            } else if (gamepad2.y) {
+//                r.lift.servo.power = -1.0
+//            } else {
+//                r.lift.servo.power = 0.0
+//            }
+//        }
+//    }
+//}

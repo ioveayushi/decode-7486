@@ -10,7 +10,7 @@ class RotationalArm(val motor1: DcMotor, val motor2: DcMotor, var min: Int, var 
 
     val zeroModifier: Int
 
-    var limited: Boolean = true
+    var limited: Boolean = false
 
     init {
         motor1.zeroPowerBehavior = DcMotor.ZeroPowerBehavior.FLOAT
